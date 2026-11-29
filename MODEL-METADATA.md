@@ -40,7 +40,7 @@ needs:
 
 | Entry | Requirement | Why |
 | --- | --- | --- |
-| `anthropic` / `claude-haiku-5-5` (+ fallback) | `anthropic-adaptive` | The `anthropic-adaptive` reasoning profile was added to the client after the frozen v1 vocabulary. A v1 reader would drop the profile and fall back to the always-on shape, which contradicts Haiku 5.5's documented ability to run with thinking off at `high` effort or below. [Haiku 5.5](https://platform.claude.com/docs/en/models/haiku-5-5/overview), [thinking](https://platform.claude.com/docs/en/build-with-claude/thinking). |
+| `anthropic` / `claude-haiku-5-5` (`openkodo` / `claude-haiku-5-5` + fallback) | `anthropic-adaptive` | The `anthropic-adaptive` reasoning profile was added to the client after the frozen v1 vocabulary. A v1 reader would drop the profile and fall back to the always-on shape, which contradicts Haiku 5.5's documented ability to run with thinking off at `high` effort or below. [Haiku 5.5](https://platform.claude.com/docs/en/models/haiku-5-5/overview), [thinking](https://platform.claude.com/docs/en/build-with-claude/thinking). |
 | `moonshot` / `kimi-k3.1-pro`, `kimi-k3.1-pro-highspeed` (+ fallbacks) | `kimi-k31-native-openai` | K3.1 removed K2's `thinking` object and uses top-level `reasoning_effort` on the platform API. A v1 reader carrying the K2 profile would send the retired shape. [Model IDs](https://platform.kimi.ai/docs/models), [reasoning effort](https://platform.kimi.ai/docs/guide/use-reasoning-effort). |
 | `kimi-coding` / `k3.1-pro`, `k3.1-pro-highspeed` | `kimi-k31-coding-openai` | Same wire change on the subscription surface, which has different defaults (subscription defaults to `high`, the platform API to `max`) and rejects thinking-off with a 400 rather than switching models. [Model configuration](https://www.kimi.com/code/docs/kimi-code/models.html). |
 
@@ -68,6 +68,21 @@ from the compiled artifact.
 | GLM 5.3 | Existing text-only 1M/128k metadata and low/high/max choices match the [official reference](https://docs.z.ai/guides/llm/glm-5.3). |
 
 Opus 5, Sonnet 5, and Opus 4.8 retain an off choice. Sonnet 5 accepts disabled thinking; Opus 5 accepts it at high effort or below. Opus 4.8 starts with thinking off unless adaptive mode is configured. Fable/Mythos models reject disabled thinking. Sonnet 5.5 also rejects disabled thinking; its lowest setting is `between_tools` at high effort or below, which is not an effort level and is not advertised as one. Haiku 5.5 accepts disabled thinking at high effort or below. [Thinking configuration](https://platform.claude.com/docs/en/build-with-claude/thinking).
+
+## November 30, 2026 addition: OpenKodo
+
+Reviewed November 30, 2026 against OpenKodo's [getting started guide](https://openkodo.dev/docs/getting-started), [API reference](https://openkodo.dev/docs/api), [Claude Code guide](https://openkodo.dev/guides/claude-code), [Codex guide](https://openkodo.dev/guides/codex), and live public catalog endpoint (`https://api.openkodo.dev/api/public/models`).
+
+This batch adds `providers/openkodo.json` (32 chat models + 4 `type: "image"` entries) and sets `defaults.openkodo` to `claude-sonnet-5-5`, `gpt-6.1-sol`, and `deepseek-v4.1-flash-1017`.
+
+| Surface / family | Confirmed metadata and protocol split |
+| --- | --- |
+| Claude 5.5 (`claude-sonnet-5-5`, `claude-opus-5-5`, `claude-haiku-5-5`) | Routed through Anthropic Messages (`POST /v1/messages` on the root host) by the client rather than recording `api: "anthropic-messages"` in catalog JSON, keeping both `v1` and `v2` `API_ENUM` compatibility intact. Live OpenKodo `max_output` is `64,000` (rather than Anthropic's native `128,000`); thinking ladders and `compat` mirror `providers/anthropic.json`, so `claude-haiku-5-5` keeps `requiresCapabilities: ["anthropic-adaptive"]` and is omitted from `v1` and `defaults`. |
+| OpenAI GPT (`gpt-6.1-sol`, `gpt-6-sol`, `gpt-6-astra`, `gpt-6.1-terra`, `gpt-5.6-sol`, `gpt-5.6-terra`, `gpt-6.2-sol`, `gpt-6.2-astra`) | Recorded with `api: "openai-responses"` on `/v1` (`POST /v1/responses`), using OpenKodo's reported context (`1,052,672`, except `1,050,000` for `gpt-6.1-terra`) and `128,000` `maxOutput`, with verified effort ladders (including `gpt-6.2-sol` and `gpt-6.2-astra` low–max without `off`). Native OpenAI `serviceTiers` are not copied onto the gateway. |
+| DeepSeek, GLM, Kimi, Qwen, MiniMax, Hunyuan chat models | Stay on the provider default `openai-completions` surface (`/v1/chat/completions`) with descriptive metadata (`name`, `context`, `maxOutput`, `image`, `reasoning`) taken from `/api/public/models`. |
+| Image models (`qwen-image-3.0`, `qwen-image-3.0-pro`, `wan2.7-image`, `wan2.7-image-pro`) | Marked `type: "image"` so chat projection excludes them; omitted from `defaults.openkodo`. |
+
+No live paid invocation was made with an API key. Prompt-cache 1-hour TTL support is unverified: OpenKodo's public documentation does not mention `1h` or `ttl`, and `/api/public/models` publishes only a single 1.25× (5-minute) `cache_write_price_micros_per_mtok` tier.
 
 ## November 2026 additions
 

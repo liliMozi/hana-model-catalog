@@ -42,6 +42,8 @@ const EXPECTED_DEFAULTS = {
   openai: ['gpt-6.2-sol', 'gpt-6-sol', 'gpt-6-luna'],
   // GPT-6.2 Astra and Sol lead this list since the November batch; GPT-6.1 Terra remains third.
   'openai-codex-oauth': ['gpt-6.2-astra', 'gpt-6.2-sol', 'gpt-6.1-terra'],
+  // OpenKodo added in the November 30 batch (3 ungated chat models).
+  openkodo: ['claude-sonnet-5-5', 'gpt-6.1-sol', 'deepseek-v4.1-flash-1017'],
   openrouter: ['google/gemini-4-argon', 'openai/gpt-6.2-sol', 'anthropic/claude-opus-5.5'],
   perplexity: ['sonar-pro', 'sonar'],
   siliconflow: [],
@@ -65,7 +67,7 @@ const EXPECTED_PROVIDERS = [
   'dashscope-token-plan', 'deepseek', 'fireworks', 'gemini', 'groq', 'hunyuan',
   'infini', 'kimi-coding', 'minimax', 'minimax-token-plan', 'mistral', 'mimo',
   'mimo-token-plan', 'modelscope', 'moonshot', 'ollama', 'openai-codex-oauth',
-  'openai', 'opencode-go', 'openrouter', 'perplexity', 'siliconflow', 'stepfun',
+  'openai', 'opencode-go', 'openkodo', 'openrouter', 'perplexity', 'siliconflow', 'stepfun',
   'together', 'volcengine-coding', 'volcengine', 'xai', 'zhipu-coding', 'zhipu',
 ];
 
