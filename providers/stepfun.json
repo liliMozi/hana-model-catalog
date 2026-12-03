@@ -1,4 +1,12 @@
 {
+  "step-5": {
+    "name": "Step 5",
+    "context": 1000000,
+    "maxOutput": 65536,
+    "image": true,
+    "video": true,
+    "reasoning": true
+  },
   "step-5-preview": {
     "name": "Step 5 Preview",
     "context": 1000000,

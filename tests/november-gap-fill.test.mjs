@@ -207,8 +207,8 @@ test('Step 5 Preview and Step 3.7 Flash record their official windows', () => {
   }
 });
 
-test('Step 5 Preview leads the stepfun recommendation and the fallbacks are descriptive', () => {
-  assert.deepEqual(catalog.defaults.stepfun, ['step-5-preview', 'step-3.5-flash', 'step-3']);
+test('Step 5 leads the stepfun recommendation and the November StepFun entries and fallbacks stay descriptive', () => {
+  assert.deepEqual(catalog.defaults.stepfun, ['step-5', 'step-3.7-flash', 'step-3.5-flash']);
   for (const doc of [catalog, v1Catalog]) {
     assert.deepEqual(doc.fallbacks['step-5-preview'], {
       name: 'Step 5 Preview', context: 1000000, maxOutput: 65536,

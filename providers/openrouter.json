@@ -233,6 +233,12 @@
     },
     "defaultThinkingLevel": "medium"
   },
+  "amazon/ergo-1.0": {
+    "name": "Amazon Ergo",
+    "context": 1048576,
+    "maxOutput": 131072,
+    "reasoning": true
+  },
   "anthropic/claude-3-haiku": {
     "name": "Anthropic/Claude 3 Haiku",
     "context": 200000,
@@ -684,6 +690,13 @@
     "maxOutput": 262144,
     "reasoning": true
   },
+  "inclusionai/ling-3.2-air": {
+    "name": "Inclusionai/Ling 3.2 Air",
+    "context": 262144,
+    "maxOutput": 32768,
+    "image": true,
+    "reasoning": true
+  },
   "mancer/weaver": {
     "name": "Mancer/Weaver",
     "context": 8000
@@ -1044,6 +1057,14 @@
     "video": true,
     "reasoning": true
   },
+  "stepfun/step-5": {
+    "name": "StepFun/Step 5",
+    "context": 1000000,
+    "maxOutput": 64000,
+    "image": true,
+    "video": true,
+    "reasoning": true
+  },
   "switchpoint/router": {
     "name": "Switchpoint/Router",
     "context": 131072,
@@ -1203,5 +1224,12 @@
     "xhigh": true,
     "thinkingLevels": ["low", "high", "max"],
     "defaultThinkingLevel": "max"
+  },
+  "z-ai/glm-5.4": {
+    "name": "GLM-5.4",
+    "context": 1048576,
+    "image": true,
+    "video": true,
+    "reasoning": true
   }
 }

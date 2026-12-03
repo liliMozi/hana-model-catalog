@@ -378,6 +378,18 @@
     "reasoning": true,
     "xhigh": true
   },
+  "ergo-1.0": {
+    "name": "Amazon Ergo",
+    "context": 1048576,
+    "maxOutput": 131072,
+    "reasoning": true
+  },
+  "amazon.ergo-1.0": {
+    "name": "Amazon Ergo",
+    "context": 1048576,
+    "maxOutput": 131072,
+    "reasoning": true
+  },
   "gemini-3.1-pro-preview": {
     "name": "Gemini 3.1 Pro Preview",
     "context": 1048576,
@@ -1043,6 +1055,13 @@
     "name": "Baichuan 4 Turbo",
     "context": 32768,
     "maxOutput": 4096
+  },
+  "MiniMax-M4": {
+    "name": "MiniMax M4",
+    "context": 1000000,
+    "image": true,
+    "reasoning": true,
+    "video": true
   },
   "MiniMax-M3": {
     "name": "MiniMax M3",
@@ -5472,6 +5491,14 @@
       "outputFormat": "qwen",
       "groundingMode": "native"
     }
+  },
+  "step-5": {
+    "name": "Step 5",
+    "context": 1000000,
+    "maxOutput": 65536,
+    "image": true,
+    "video": true,
+    "reasoning": true
   },
   "step-5-preview": {
     "name": "Step 5 Preview",

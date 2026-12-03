@@ -60,18 +60,24 @@ test('MiniMax M3 retains its curated practical context ceiling with verified vid
   }
 });
 
-test('Token Plan partitions inherit only descriptive metadata from their base partition', () => {
+test('Token Plan partitions inherit only descriptive metadata unless subscription protocol is verified', () => {
   const descriptive = ['context', 'maxOutput', 'image', 'video', 'audio', 'reasoning'];
   const protocol = [
     'api', 'compat', 'quirks', 'thinkingLevels', 'thinkingLevelMap', 'defaultThinkingLevel',
     'serviceTiers', 'xhigh', 'legacyCompatibility', 'maxContext', 'type', 'visionCapabilities', 'toolUse',
   ];
+  // MiniMax M4 subscription protocol was explicitly verified on platform.minimax.cn/docs/m-plan/intro
+  // and text-anthropic-api (mandatory adaptive thinking with low/medium/high/xhigh/max effort, default max).
+  const VERIFIED_SUBSCRIPTION_PROTOCOL = new Map([
+    ['minimax-token-plan/MiniMax-M4', ['thinkingLevels', 'thinkingLevelMap', 'defaultThinkingLevel', 'compat']],
+  ]);
   for (const [plan, base] of [['minimax-token-plan', 'minimax'], ['mimo-token-plan', 'mimo']]) {
     const entries = Object.entries(catalog.providers[plan]);
     assert.ok(entries.length > 0, `${plan} must not be empty`);
     for (const [id, entry] of entries) {
       const source = catalog.providers[base][id];
       assert.ok(source, `${plan}/${id} must have a ${base} entry to inherit from`);
+      const allowedProtocol = new Set(VERIFIED_SUBSCRIPTION_PROTOCOL.get(`${plan}/${id}`) || []);
       // A provider partition shadows the generic fallback: a name-only entry
       // would silently drop the descriptive metadata the fallback supplied.
       for (const field of descriptive) {
@@ -82,7 +88,11 @@ test('Token Plan partitions inherit only descriptive metadata from their base pa
         }
       }
       for (const field of protocol) {
-        assert.equal(field in entry, false, `${plan}/${id} must not carry protocol field ${field}`);
+        if (allowedProtocol.has(field)) {
+          assert.deepEqual(entry[field], source[field], `${plan}/${id}.${field} must match verified ${base}/${id}`);
+        } else {
+          assert.equal(field in entry, false, `${plan}/${id} must not carry protocol field ${field}`);
+        }
       }
       assert.equal(entry.name, source.name, `${plan}/${id} keeps the base display name`);
     }

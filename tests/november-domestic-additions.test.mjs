@@ -44,20 +44,22 @@ test('Ling 3.1 Flash is a text-only thinking model on DashScope', () => {
   }
 });
 
-test('GLM-5.4 lands on the Coding Plan partition only and keeps the 5.3 contract shape', () => {
-  const entry = catalog.providers['zhipu-coding']['glm-5.4'];
-  assert.ok(entry, 'zhipu-coding/glm-5.4 must exist');
-  assert.equal(entry.name, 'GLM-5.4');
-  assert.equal(entry.context, 1000000);
-  assert.equal(entry.maxOutput, 131072);
-  assert.equal(entry.image, true);
-  assert.equal(entry.video, true);
-  assert.equal(entry.reasoning, true);
-  assert.equal(entry.xhigh, true);
-  assert.deepEqual(entry.thinkingLevels, ['low', 'high', 'max']);
-  assert.equal(entry.defaultThinkingLevel, 'max');
-  assert.equal(catalog.providers.zhipu['glm-5.4'], undefined,
-    'the public API waits for a security review; no zhipu API entry is fabricated');
+test('GLM-5.4 matches across zhipu-coding and the public zhipu API partition', () => {
+  const coding = catalog.providers['zhipu-coding']['glm-5.4'];
+  const api = catalog.providers.zhipu['glm-5.4'];
+  for (const [label, entry] of [['zhipu-coding', coding], ['zhipu', api]]) {
+    assert.ok(entry, `${label}/glm-5.4 must exist`);
+    assert.equal(entry.name, 'GLM-5.4');
+    assert.equal(entry.context, 1000000);
+    assert.equal(entry.maxOutput, 131072);
+    assert.equal(entry.image, true);
+    assert.equal(entry.video, true);
+    assert.equal(entry.reasoning, true);
+    assert.equal(entry.xhigh, true);
+    assert.deepEqual(entry.thinkingLevels, ['low', 'high', 'max']);
+    assert.equal(entry.defaultThinkingLevel, 'max');
+  }
+  assert.deepEqual(api, coding, 'public zhipu API opened Dec 2, 2026 with the same 5.4 contract');
 });
 
 test('MiniMax M3.1 Flash keeps the curated 500k ceiling and no output cap on both partitions', () => {
@@ -134,8 +136,8 @@ test('the domestic curated defaults replace only retired or superseded picks', (
   assert.deepEqual(catalog.defaults.dashscope, ['qwen3.8-omni-flash', 'qwen4-max', 'qwen3.8-flash']);
   assert.deepEqual(catalog.defaults['dashscope-token-plan'], ['qwen4-max']);
   assert.deepEqual(catalog.defaults['zhipu-coding'], ['glm-5.4', 'glm-5.3', 'glm-5.3-flash']);
-  assert.deepEqual(catalog.defaults.minimax, ['MiniMax-M3.1-Flash', 'MiniMax-M3']);
-  assert.deepEqual(catalog.defaults['minimax-token-plan'], ['MiniMax-M3.1-Flash']);
+  assert.deepEqual(catalog.defaults.minimax, ['MiniMax-M4', 'MiniMax-M3.1-Flash', 'MiniMax-M3']);
+  assert.deepEqual(catalog.defaults['minimax-token-plan'], ['MiniMax-M4', 'MiniMax-M3.1-Flash']);
   assert.deepEqual(catalog.defaults['mimo-token-plan'],
     ['mimo-v2.6-pro', 'mimo-v2.6-flash', 'mimo-v2.6-pro-ultraspeed']);
   // Superseded or retired ids keep their provider entries for existing selections.

@@ -28,9 +28,9 @@ const EXPECTED_DEFAULTS = {
   hunyuan: ['hunyuan-t1-latest', 'hunyuan-turbos-latest'],
   infini: [],
   'kimi-coding': ['kimi-for-coding'],
-  // M3.1 Flash leads since the November domestic batch; the M2.7 family retired on 2026-11-18.
-  minimax: ['MiniMax-M3.1-Flash', 'MiniMax-M3'],
-  'minimax-token-plan': ['MiniMax-M3.1-Flash'],
+  // M4 leads since the December batch; M3.1 Flash and M3 remain in the recommendation.
+  minimax: ['MiniMax-M4', 'MiniMax-M3.1-Flash', 'MiniMax-M3'],
+  'minimax-token-plan': ['MiniMax-M4', 'MiniMax-M3.1-Flash'],
   mistral: ['mistral-large-latest', 'mistral-small-latest', 'codestral-latest'],
   mimo: ['mimo-v2.6-pro', 'mimo-v2.6-flash', 'mimo-v2.6-pro-ultraspeed'],
   // First curated list on this partition, from the three confirmed v2.6 entries (November domestic batch).
@@ -47,12 +47,14 @@ const EXPECTED_DEFAULTS = {
   openrouter: ['google/gemini-4-argon', 'openai/gpt-6.2-sol', 'anthropic/claude-opus-5.5'],
   perplexity: ['sonar-pro', 'sonar'],
   siliconflow: [],
-  stepfun: ['step-5-preview', 'step-3.5-flash', 'step-3'],
+  // Step 5 supersedes Step 5 Preview and Step 3.7 Flash replaces retired step-3.
+  stepfun: ['step-5', 'step-3.7-flash', 'step-3.5-flash'],
   together: [],
   volcengine: ['doubao-seed-evolving', 'doubao-seed-2-1-pro-260915'],
   'volcengine-coding': ['doubao-seed-code'],
   xai: ['grok-4.7', 'grok-4.6', 'grok-4.5'],
-  zhipu: ['glm-5.3-flashx', 'glm-5.3', 'glm-5.3-flash'],
+  // GLM-5.4 leads since the public zhipu API opened Dec 2, 2026.
+  zhipu: ['glm-5.4', 'glm-5.3-flashx', 'glm-5.3'],
   // GLM-5.4 leads since the November domestic batch; glm-5.2 officially routes to 5.3.
   'zhipu-coding': ['glm-5.4', 'glm-5.3', 'glm-5.3-flash'],
   ollama: [],

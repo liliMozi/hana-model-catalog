@@ -1,4 +1,26 @@
 {
+  "MiniMax-M4": {
+    "name": "MiniMax M4",
+    "context": 1000000,
+    "image": true,
+    "video": true,
+    "reasoning": true,
+    "thinkingLevels": [
+      "low",
+      "medium",
+      "high",
+      "xhigh",
+      "max"
+    ],
+    "thinkingLevelMap": {
+      "xhigh": "max"
+    },
+    "defaultThinkingLevel": "max",
+    "compat": {
+      "thinkingFormat": "anthropic",
+      "reasoningProfile": "anthropic-adaptive-only"
+    }
+  },
   "MiniMax-M3.1-Flash": {
     "name": "MiniMax M3.1 Flash",
     "context": 500000,
