@@ -249,7 +249,6 @@ test('the Claude Sonnet 5.5 and Fable 5.1 mirrors keep the Anthropic adaptive ga
 test('the descriptive backfill mirrors record endpoint-verified values only', () => {
   const expected = {
     'moonshotai/kimi-k3': { context: 1048576, image: true, video: true },
-    'deepseek/deepseek-v4.1-flash': { context: 1048576, image: true },
     'z-ai/glm-5.3-prime': { context: 1000000, maxOutput: 131072 },
   };
   for (const [id, fields] of Object.entries(expected)) {
@@ -262,6 +261,18 @@ test('the descriptive backfill mirrors record endpoint-verified values only', ()
     for (const field of ['api', 'compat', 'thinkingLevels', 'quirks']) {
       assert.equal(field in mirror, false);
     }
+  }
+  const ds = catalog.providers.openrouter['deepseek/deepseek-v4.1-flash'];
+  assert.ok(ds, 'openrouter/deepseek/deepseek-v4.1-flash must exist');
+  assert.equal(ds.context, 1048576);
+  assert.equal(ds.image, true);
+  assert.equal(ds.reasoning, true);
+  assert.equal(ds.xhigh, true);
+  assert.deepStrictEqual(ds.thinkingLevels, ['off', 'low', 'high', 'max']);
+  assert.deepStrictEqual(ds.thinkingLevelMap, { off: 'none', xhigh: 'max' });
+  assert.equal(ds.defaultThinkingLevel, 'high');
+  for (const field of ['api', 'compat', 'quirks']) {
+    assert.equal(field in ds, false);
   }
   for (const id of ['moonshotai/kimi-k3', 'deepseek/deepseek-v4.1-flash']) {
     assert.equal('maxOutput' in catalog.providers.openrouter[id], false,

@@ -5670,5 +5670,8 @@
     "image": true,
     "video": true,
     "reasoning": true
+  },
+  "deepseek-v4.1-flash": {
+    "inherits": "deepseek-v4.1-flash"
   }
 }

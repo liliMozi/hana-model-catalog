@@ -69,6 +69,21 @@ from the compiled artifact.
 
 Opus 5, Sonnet 5, and Opus 4.8 retain an off choice. Sonnet 5 accepts disabled thinking; Opus 5 accepts it at high effort or below. Opus 4.8 starts with thinking off unless adaptive mode is configured. Fable/Mythos models reject disabled thinking. Sonnet 5.5 also rejects disabled thinking; its lowest setting is `between_tools` at high effort or below, which is not an effort level and is not advertised as one. Haiku 5.5 accepts disabled thinking at high effort or below. [Thinking configuration](https://platform.claude.com/docs/en/build-with-claude/thinking).
 
+## December 7, 2026 additions: build-time baselines and DeepSeek V4/V4.1 gateway ladders
+
+Reviewed December 7, 2026. This batch introduces optional `baselines.json` with build-time `inherits` expansion (stripped during compilation so `v1` and `v2` runtime schemas remain unchanged), promotes verified DeepSeek V4 / V4.1 thinking ladders on OpenKodo and OpenRouter, and adds a descriptive `deepseek-v4.1-flash` generic fallback. Every updated entry ships ungated and appears in both `v1` and `v2`.
+
+| Provider/model | Confirmed metadata and source |
+| --- | --- |
+| Authoring `baselines.json` (`deepseek-v4.1-flash`, `deepseek-v4-pro`) | Build-time model-intrinsic baselines only (`name`, `context`, `maxOutput`, `image`, `reasoning`, `xhigh`, `thinkingLevels`, `defaultThinkingLevel`). Wire/gateway fields (`api`, `compat`, `thinkingLevelMap`, `serviceTiers`, `maxContext`, `legacyCompatibility`) and nested `inherits` are rejected in `baselines.json`. Provider entries may override any field or set a field to `null` to omit it; fallback entries inherit only the non-protocol descriptive subset. |
+| OpenKodo `deepseek-v4.1-flash-1017`, `deepseek-v4.1-flash-economy`, `deepseek-v4-pro-0813` | Verified against OpenKodo's live [public models API](https://api.openkodo.dev/api/public/models) and [API reference](https://openkodo.dev/docs/api): all three report `reasoning_efforts: ["none", "low", "high", "max"]`, and the API reference states that DeepSeek runs in thinking mode by default, accepts `reasoning_effort` (`none`/`low`/`high`/`max`), and forwards `thinking: { "type": "disabled" }`. Entries inherit the DeepSeek V4.1 Flash / V4 Pro baselines while retaining OpenKodo's reported output caps (`65,536` for Flash variants, `131,072` for Pro), adding `thinkingLevelMap: { "xhigh": "max" }` and v1-safe `compat: { "thinkingFormat": "deepseek" }`. |
+| OpenRouter `deepseek/deepseek-v4.1-flash`, `deepseek/deepseek-v4.1-flash-1017` | Verified against the OpenRouter [models API](https://openrouter.ai/api/v1/models) and [endpoints API](https://openrouter.ai/api/v1/models/deepseek/deepseek-v4.1-flash-1017/endpoints): every active endpoint advertises `reasoning` and `reasoning_effort`. Both mirrors inherit the `deepseek-v4.1-flash` ladder (`off`/`low`/`high`/`max`, `defaultThinkingLevel: "high"`, `xhigh: true`) with gateway mapping `thinkingLevelMap: { "off": "none", "xhigh": "max" }`, retain `1,048,576` context, and keep `maxOutput` omitted (`null`) because per-endpoint completion caps disagree (`131,072` / `262,144` / `384,000` / `393,216` / `943,718`). |
+| Generic fallback `deepseek-v4.1-flash` | Inherits the descriptive subset of `deepseek-v4.1-flash` (`1,000,000` context, `384,000` output, `image: true`, `reasoning: true`, `xhigh: true`); carries no protocol-only fields. |
+
+Boundaries recorded:
+- Volcengine Ark `deepseek-v4-1-flash-261017` and `deepseek-v4-pro-ga-260813` stay descriptive-only because Hana's Volcengine compatibility layer currently clamps `max`/`xhigh` to `high`.
+- No live paid invocation was made.
+
 ## December 3, 2026 additions
 
 Reviewed December 3, 2026. This batch adds the major models released or opened for public API use between November 25 and December 3, 2026: StepFun `step-5` (and its OpenRouter mirror), MiniMax `MiniMax-M4` on both pay-as-you-go and Token Plan partitions, Amazon Ergo (`amazon/ergo-1.0` on OpenRouter plus bare/Bedrock fallbacks), Zhipu `glm-5.4` on the public `zhipu` API partition (superseding the November 25 Coding-Plan-only note) and OpenRouter, and inclusionAI `inclusionai/ling-3.2-air` on OpenRouter. Every entry ships ungated and appears in both `v2` and `v1`.

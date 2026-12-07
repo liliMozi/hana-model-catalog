@@ -37,7 +37,7 @@
 //
 // Zero runtime dependencies. Node >= 18.
 
-import { readFileSync, readdirSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { basename, join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -297,6 +297,15 @@ const MODEL_FIELDS_V2 = new Set([...MODEL_FIELDS_V1, REQUIRES_CAPABILITIES_FIELD
 const PROTOCOL_ONLY_FIELDS = new Set([
   "api", "compat", "thinkingLevels", "thinkingLevelMap", "defaultThinkingLevel",
   "legacyCompatibility", "maxContext", "serviceTiers",
+]);
+
+// Authoring-only build-time baseline inheritance. Compiled artifacts never carry
+// `inherits`, and baselines.json is forbidden from carrying wire/gateway fields
+// so no gateway can silently inherit another provider's wire contract.
+const INHERITS_FIELD = "inherits";
+const BASELINE_FORBIDDEN_FIELDS = new Set([
+  INHERITS_FIELD, "api", "compat", "thinkingLevelMap", "serviceTiers",
+  "legacyCompatibility", "maxContext",
 ]);
 
 // ---------------------------------------------------------------------------
@@ -1065,11 +1074,116 @@ export function detectCaseInsensitiveCollisions(filenames) {
  * loadError, never a silent empty default list) — so callers should treat a
  * non-empty loadErrors as fatal before trusting the returned data.
  */
+function loadBaselines(rootDir, loadErrors) {
+  const baselinesPath = join(rootDir, "baselines.json");
+  if (!existsSync(baselinesPath)) return {};
+
+  let parsed;
+  try {
+    const text = readFileSync(baselinesPath, "utf8");
+    parsed = parseJsonStrict(text, "baselines.json");
+  } catch (err) {
+    loadErrors.push(
+      err instanceof CatalogValidationError ? err.message : `baselines.json: cannot read/parse (${err.message})`,
+    );
+    return {};
+  }
+
+  if (!isPlainObject(parsed)) {
+    loadErrors.push("baselines.json: top-level value must be a JSON object");
+    return {};
+  }
+
+  scanTreeForForbiddenContent(parsed, "baselines.json", loadErrors);
+
+  const seenLower = new Map();
+  const validated = {};
+  for (const [baselineId, entry] of Object.entries(parsed)) {
+    const path = `baselines.${baselineId}`;
+    if (!isValidIdentifierKey(baselineId)) {
+      loadErrors.push(`baselines.json has an invalid baseline key: ${JSON.stringify(baselineId)}`);
+      continue;
+    }
+    const normalized = baselineId.toLowerCase();
+    if (seenLower.has(normalized)) {
+      loadErrors.push(
+        `baselines.json: baseline key ${JSON.stringify(baselineId)} collides case-insensitively with `
+          + `${JSON.stringify(seenLower.get(normalized))}`,
+      );
+      continue;
+    }
+    seenLower.set(normalized, baselineId);
+
+    if (!isPlainObject(entry)) {
+      loadErrors.push(`${path} must be a JSON object`);
+      continue;
+    }
+
+    let hasForbidden = false;
+    for (const key of Object.keys(entry)) {
+      if (BASELINE_FORBIDDEN_FIELDS.has(key)) {
+        loadErrors.push(`${path}.${key} is not allowed in baselines.json`);
+        hasForbidden = true;
+      }
+    }
+    if (hasForbidden) continue;
+
+    const entryErrors = [];
+    validateModelEntry(entry, { allowProtocolFields: true, version: 2 }, path, entryErrors);
+    if (entryErrors.length > 0) {
+      loadErrors.push(...entryErrors);
+      continue;
+    }
+    validated[baselineId] = entry;
+  }
+
+  return validated;
+}
+
+function expandInheritedEntries(entries, baselines, { isFallback, scopeLabel, loadErrors }) {
+  const out = {};
+  for (const [modelId, entry] of Object.entries(entries)) {
+    if (!isPlainObject(entry) || !Object.prototype.hasOwnProperty.call(entry, INHERITS_FIELD)) {
+      out[modelId] = entry;
+      continue;
+    }
+
+    const path = `${scopeLabel}.${modelId}`;
+    const targetId = entry[INHERITS_FIELD];
+    if (typeof targetId !== "string" || targetId.trim().length === 0) {
+      loadErrors.push(`${path}.${INHERITS_FIELD} must be a non-empty baseline id string`);
+      continue;
+    }
+    if (!Object.prototype.hasOwnProperty.call(baselines, targetId)) {
+      loadErrors.push(`${path}.${INHERITS_FIELD} references unknown baseline ${JSON.stringify(targetId)}`);
+      continue;
+    }
+
+    const base = structuredClone(baselines[targetId]);
+    const expanded = {};
+    for (const [key, value] of Object.entries(base)) {
+      if (isFallback && PROTOCOL_ONLY_FIELDS.has(key)) continue;
+      expanded[key] = value;
+    }
+    for (const [key, value] of Object.entries(entry)) {
+      if (key === INHERITS_FIELD) continue;
+      if (value === null) {
+        delete expanded[key];
+      } else {
+        expanded[key] = value;
+      }
+    }
+    out[modelId] = expanded;
+  }
+  return out;
+}
+
 export function loadSourceCatalog(rootDir) {
   const loadErrors = [];
   const providersDir = join(rootDir, "providers");
   const fallbacksPath = join(rootDir, "fallbacks.json");
   const defaultsPath = join(rootDir, "defaults.json");
+  const baselines = loadBaselines(rootDir, loadErrors);
   const providers = {};
 
   let files = [];
@@ -1105,7 +1219,11 @@ export function loadSourceCatalog(rootDir) {
       loadErrors.push(`providers/${file}: top-level value must be a JSON object`);
       continue;
     }
-    providers[key] = parsed;
+    providers[key] = expandInheritedEntries(parsed, baselines, {
+      isFallback: false,
+      scopeLabel: `providers.${key}`,
+      loadErrors,
+    });
   }
 
   let fallbacks = {};
@@ -1115,7 +1233,11 @@ export function loadSourceCatalog(rootDir) {
     if (!isPlainObject(parsed)) {
       loadErrors.push("fallbacks.json: top-level value must be a JSON object");
     } else {
-      fallbacks = parsed;
+      fallbacks = expandInheritedEntries(parsed, baselines, {
+        isFallback: true,
+        scopeLabel: "fallbacks",
+        loadErrors,
+      });
     }
   } catch (err) {
     loadErrors.push(err instanceof CatalogValidationError ? err.message : `fallbacks.json: cannot read/parse (${err.message})`);

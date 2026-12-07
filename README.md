@@ -10,6 +10,8 @@ base URLs, no credential material.
 ## Layout
 
 ```text
+baselines.json   optional build-time model-intrinsic baselines (expanded on build;
+                 never carries wire/gateway fields and never appears in artifacts)
 providers/       per-provider authoring units (one JSON per provider)
 fallbacks.json   generic per-model fallbacks (no provider-level contracts)
 defaults.json    curated default model lists, keyed by provider (order is the
@@ -132,6 +134,7 @@ CI must reject:
 - a default list whose provider key or model id is not in `providers/`, that
   repeats an entry, or that names an image-generation model;
 - a v1 artifact that carries `requiresCapabilities` anywhere;
+- invalid `baselines.json` entries (nested `inherits`, wire/gateway fields, URLs) or dangling `inherits` references, or any unexpanded `inherits` field in compiled artifacts;
 - an artifact that differs from the canonical build output.
 
 The "no URL/link fields" rule is load-bearing for the channel's trust model.

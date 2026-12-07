@@ -432,16 +432,24 @@
     "reasoning": true
   },
   "deepseek/deepseek-v4.1-flash-1017": {
+    "inherits": "deepseek-v4.1-flash",
     "name": "Deepseek/Deepseek V4.1 Flash 1017",
     "context": 1048576,
-    "image": true,
-    "reasoning": true
+    "maxOutput": null,
+    "thinkingLevelMap": {
+      "off": "none",
+      "xhigh": "max"
+    }
   },
   "deepseek/deepseek-v4.1-flash": {
+    "inherits": "deepseek-v4.1-flash",
     "name": "Deepseek/Deepseek V4.1 Flash",
     "context": 1048576,
-    "image": true,
-    "reasoning": true
+    "maxOutput": null,
+    "thinkingLevelMap": {
+      "off": "none",
+      "xhigh": "max"
+    }
   },
   "deepseek/deepseek-r1": {
     "name": "Deepseek/Deepseek R1",

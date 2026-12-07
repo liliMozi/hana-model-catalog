@@ -90,15 +90,14 @@ test('the MiMo Token Plan partition inherits the descriptive subset of the v2.6 
   }
 });
 
-test('the domestic OpenRouter mirrors are descriptive and keep no protocol fields', () => {
-  const expected = {
+test('the domestic OpenRouter mirrors are descriptive and keep no protocol fields (except verified DeepSeek V4.1 Flash ladder)', () => {
+  const descriptiveOnly = {
     'qwen/qwen4-max': { context: 1000000, maxOutput: 131072, image: true, video: true, reasoning: true },
     'minimax/minimax-m3.1-flash': { context: 1048576, image: true, video: true, reasoning: true },
     'moonshotai/kimi-k3.1-pro': { context: 1048576, image: true, video: true, reasoning: true },
-    'deepseek/deepseek-v4.1-flash-1017': { context: 1048576, image: true, reasoning: true },
     'inclusionai/ling-3.1-flash': { context: 1048576, maxOutput: 262144, reasoning: true },
   };
-  for (const [id, fields] of Object.entries(expected)) {
+  for (const [id, fields] of Object.entries(descriptiveOnly)) {
     const mirror = catalog.providers.openrouter[id];
     assert.ok(mirror, `openrouter/${id} must exist`);
     for (const [field, value] of Object.entries(fields)) {
@@ -108,6 +107,18 @@ test('the domestic OpenRouter mirrors are descriptive and keep no protocol field
       'defaultThinkingLevel', 'serviceTiers', 'quirks', 'visionCapabilities']) {
       assert.equal(field in mirror, false, `openrouter/${id} must not carry ${field}`);
     }
+  }
+  const ds = catalog.providers.openrouter['deepseek/deepseek-v4.1-flash-1017'];
+  assert.ok(ds, 'openrouter/deepseek/deepseek-v4.1-flash-1017 must exist');
+  assert.equal(ds.context, 1048576);
+  assert.equal(ds.image, true);
+  assert.equal(ds.reasoning, true);
+  assert.equal(ds.xhigh, true);
+  assert.deepStrictEqual(ds.thinkingLevels, ['off', 'low', 'high', 'max']);
+  assert.deepStrictEqual(ds.thinkingLevelMap, { off: 'none', xhigh: 'max' });
+  assert.equal(ds.defaultThinkingLevel, 'high');
+  for (const field of ['api', 'compat', 'serviceTiers', 'quirks', 'visionCapabilities']) {
+    assert.equal(field in ds, false, `openrouter/deepseek/deepseek-v4.1-flash-1017 must not carry ${field}`);
   }
   assert.equal('maxOutput' in catalog.providers.openrouter['minimax/minimax-m3.1-flash'], false,
     'no gateway-reported cap is promoted onto the mirror without a native source');

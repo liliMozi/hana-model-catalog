@@ -227,25 +227,37 @@
     "defaultThinkingLevel": "medium"
   },
   "deepseek-v4.1-flash-1017": {
+    "inherits": "deepseek-v4.1-flash",
     "name": "DeepSeek V4.1 Flash 1017",
-    "context": 1000000,
     "maxOutput": 65536,
-    "image": true,
-    "reasoning": true
+    "thinkingLevelMap": {
+      "xhigh": "max"
+    },
+    "compat": {
+      "thinkingFormat": "deepseek"
+    }
   },
   "deepseek-v4.1-flash-economy": {
+    "inherits": "deepseek-v4.1-flash",
     "name": "DeepSeek V4.1 Flash Eco",
-    "context": 1000000,
     "maxOutput": 65536,
-    "image": true,
-    "reasoning": true
+    "thinkingLevelMap": {
+      "xhigh": "max"
+    },
+    "compat": {
+      "thinkingFormat": "deepseek"
+    }
   },
   "deepseek-v4-pro-0813": {
+    "inherits": "deepseek-v4-pro",
     "name": "DeepSeek V4 Pro 0813",
-    "context": 1000000,
     "maxOutput": 131072,
-    "image": false,
-    "reasoning": true
+    "thinkingLevelMap": {
+      "xhigh": "max"
+    },
+    "compat": {
+      "thinkingFormat": "deepseek"
+    }
   },
   "glm-5.3": {
     "name": "GLM-5.3",
