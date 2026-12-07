@@ -1946,6 +1946,22 @@
     "name": "Seedream 5.0",
     "type": "image"
   },
+  "doubao-seedream-4-0-260415": {
+    "name": "Seedream 4.0",
+    "type": "image"
+  },
+  "doubao-seedream-5-0-flash-260915": {
+    "name": "Seedream 5.0 Flash",
+    "type": "image"
+  },
+  "doubao-seedream-5-0-pro-260628": {
+    "name": "Seedream 5.0 Pro",
+    "type": "image"
+  },
+  "doubao-seedream-5-5-261028": {
+    "name": "Seedream 5.5",
+    "type": "image"
+  },
   "doubao-vision-lite-32k": {
     "name": "Doubao Vision Lite 32K",
     "context": 32768,
