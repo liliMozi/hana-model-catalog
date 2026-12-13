@@ -91,8 +91,9 @@ test('MiniMax M4 records 1M context, mandatory adaptive thinking, and five effor
 
   assert.deepEqual(catalog.defaults.minimax, ['MiniMax-M4', 'MiniMax-M3.1-Flash', 'MiniMax-M3']);
   assert.deepEqual(catalog.defaults['minimax-token-plan'], ['MiniMax-M4', 'MiniMax-M3.1-Flash']);
-  assert.equal(catalog.providers.openrouter['minimax/minimax-m4'], undefined,
-    'minimax/minimax-m4 returned 404 on OpenRouter and must not be added');
+  // minimax/minimax-m4 went live on OpenRouter after December 3 and is covered in december-mid-additions.test.mjs.
+  assert.ok(catalog.providers.openrouter['minimax/minimax-m4'],
+    'minimax/minimax-m4 went live on OpenRouter in the December 14 batch');
 });
 
 test('Amazon Ergo lands on OpenRouter and bare/Bedrock fallbacks as text-only reasoning without a standalone partition', () => {

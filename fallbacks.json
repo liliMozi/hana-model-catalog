@@ -1,4 +1,29 @@
 {
+  "gpt-6.3-astra": {
+    "name": "GPT-6.3 Astra",
+    "context": 1050000,
+    "maxOutput": 128000,
+    "image": true,
+    "audio": true,
+    "reasoning": true
+  },
+  "qwen4-35b-a3b": {
+    "name": "Qwen 4 35B A3B",
+    "context": 1000000,
+    "maxOutput": 131072,
+    "image": true,
+    "video": true,
+    "reasoning": true
+  },
+  "muse-ember-1.1": {
+    "name": "Muse Ember 1.1",
+    "context": 1048576,
+    "maxOutput": 524288,
+    "image": true,
+    "video": true,
+    "audio": true,
+    "reasoning": true
+  },
   "gpt-6.1-terra": {
     "name": "GPT-6.1 Terra",
     "context": 1050000,

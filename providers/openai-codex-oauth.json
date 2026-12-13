@@ -1,4 +1,11 @@
 {
+  "gpt-6.3-astra": {
+    "name": "GPT-6.3 Astra",
+    "context": 500000,
+    "image": true,
+    "reasoning": true,
+    "api": "openai-codex-responses"
+  },
   "gpt-6.2-astra": {
     "name": "GPT-6.2 Astra",
     "context": 500000,

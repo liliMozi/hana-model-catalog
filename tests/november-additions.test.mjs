@@ -206,22 +206,26 @@ test('the new generic fallbacks are descriptive only and carry no wire fields', 
 });
 
 test('the November curated defaults replace only the direct successors', () => {
-  assert.deepEqual(catalog.defaults.openai, ['gpt-6.2-sol', 'gpt-6-sol', 'gpt-6-luna']);
-  assert.deepEqual(catalog.defaults['openai-codex-oauth'], ['gpt-6.2-astra', 'gpt-6.2-sol', 'gpt-6.1-terra']);
+  assert.deepEqual(catalog.defaults.openai, ['gpt-6.2-sol', 'gpt-6.3-astra', 'gpt-6-luna']);
+  assert.deepEqual(catalog.defaults['openai-codex-oauth'], ['gpt-6.3-astra', 'gpt-6.2-sol', 'gpt-6.1-terra']);
   assert.deepEqual(catalog.defaults.anthropic, ['claude-opus-5-5', 'claude-fable-5-2', 'claude-sonnet-5-5']);
   assert.deepEqual(catalog.defaults.openrouter,
-    ['google/gemini-4-argon', 'openai/gpt-6.2-sol', 'anthropic/claude-opus-5.5']);
-  assert.deepEqual(catalog.defaults.gemini, ['gemini-4-argon', 'gemini-3.8-flash'],
-    'the gemini list is unchanged by this batch');
+    ['google/gemini-4-carbon', 'openai/gpt-6.2-sol', 'anthropic/claude-opus-5.5']);
+  assert.deepEqual(catalog.defaults.gemini, ['gemini-4-carbon', 'gemini-4-neon', 'gemini-3.8-flash'],
+    'gemini shifted from deprecated Argon to Carbon/Neon in the December 14 batch');
   assert.deepEqual(catalog.defaults.mistral, ['mistral-large-latest', 'mistral-small-latest', 'codestral-latest'],
     'the mistral list is unchanged by this batch');
   // The superseded entries stay reachable through their provider entries.
   for (const [provider, id] of [
     ['openai', 'gpt-6.1-sol'],
+    ['openai', 'gpt-6-sol'],
     ['openai-codex-oauth', 'gpt-6-sol'],
     ['openai-codex-oauth', 'gpt-6.1-sol'],
+    ['openai-codex-oauth', 'gpt-6.2-astra'],
     ['anthropic', 'claude-fable-5-1'],
+    ['gemini', 'gemini-4-argon'],
     ['openrouter', 'openai/gpt-6.1-sol'],
+    ['openrouter', 'google/gemini-4-argon'],
   ]) {
     assert.ok(catalog.providers[provider][id], `${provider}/${id} keeps its entry`);
     assert.equal(catalog.defaults[provider].includes(id), false,
@@ -258,7 +262,7 @@ test('every November entry is ungated and survives the v1 projection', () => {
       assert.deepEqual(doc.fallbacks[id], catalog.fallbacks[id],
         `schemaVersion ${doc.schemaVersion}: fallbacks.${id} survives the projection`);
     }
-    assert.deepEqual(doc.defaults['openai-codex-oauth'], ['gpt-6.2-astra', 'gpt-6.2-sol', 'gpt-6.1-terra'],
+    assert.deepEqual(doc.defaults['openai-codex-oauth'], ['gpt-6.3-astra', 'gpt-6.2-sol', 'gpt-6.1-terra'],
       `schemaVersion ${doc.schemaVersion}: curated order`);
   }
   assert.equal(catalog.schemaVersion, 2);

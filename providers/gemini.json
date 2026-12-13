@@ -71,6 +71,11 @@
       "thinkingFormat": "google-thinking-level"
     }
   },
+  "gemini-nano-banana-3": {
+    "name": "Gemini Nano Banana 3",
+    "type": "image",
+    "image": true
+  },
   "gemini-3.6-flash": {
     "name": "Gemini 3.6 Flash",
     "context": 1048576,

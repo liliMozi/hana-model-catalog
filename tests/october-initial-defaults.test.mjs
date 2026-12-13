@@ -22,8 +22,8 @@ const EXPECTED_DEFAULTS = {
   'dashscope-token-plan': ['qwen4-max'],
   deepseek: ['deepseek-flash', 'deepseek-v4-pro'],
   fireworks: [],
-  // Argon restored ahead of 3.8 Flash on October 25 to match the client baseline order.
-  gemini: ['gemini-4-argon', 'gemini-3.8-flash'],
+  // Carbon and Neon replace deprecated Argon ahead of December 15 auto-routing.
+  gemini: ['gemini-4-carbon', 'gemini-4-neon', 'gemini-3.8-flash'],
   groq: ['openai/gpt-oss-120b', 'llama-3.3-70b-versatile', 'llama-3.1-8b-instant'],
   hunyuan: ['hunyuan-t1-latest', 'hunyuan-turbos-latest'],
   infini: [],
@@ -38,13 +38,13 @@ const EXPECTED_DEFAULTS = {
   modelscope: ['Qwen/Qwen3-235B-A22B'],
   'opencode-go': ['glm-5.2'],
   moonshot: ['kimi-k2.6'],
-  // GPT-6.2 Sol replaced GPT-6.1 Sol here in the November batch.
-  openai: ['gpt-6.2-sol', 'gpt-6-sol', 'gpt-6-luna'],
-  // GPT-6.2 Astra and Sol lead this list since the November batch; GPT-6.1 Terra remains third.
-  'openai-codex-oauth': ['gpt-6.2-astra', 'gpt-6.2-sol', 'gpt-6.1-terra'],
-  // OpenKodo added in the November 30 batch (3 ungated chat models).
-  openkodo: ['claude-sonnet-5-5', 'gpt-6.1-sol', 'deepseek-v4.1-flash-1017'],
-  openrouter: ['google/gemini-4-argon', 'openai/gpt-6.2-sol', 'anthropic/claude-opus-5.5'],
+  // GPT-6.3 Astra joins behind GPT-6.2 Sol in the December 14 batch.
+  openai: ['gpt-6.2-sol', 'gpt-6.3-astra', 'gpt-6-luna'],
+  // GPT-6.3 Astra leads Codex OAuth since the December 14 batch; GPT-6.1 Terra remains third.
+  'openai-codex-oauth': ['gpt-6.3-astra', 'gpt-6.2-sol', 'gpt-6.1-terra'],
+  // OpenKodo updated in the December 14 batch after gpt-6.1-sol left the live catalog.
+  openkodo: ['claude-sonnet-5-5', 'gpt-6.2-sol', 'deepseek-v4.1-flash-1017'],
+  openrouter: ['google/gemini-4-carbon', 'openai/gpt-6.2-sol', 'anthropic/claude-opus-5.5'],
   perplexity: ['sonar-pro', 'sonar'],
   siliconflow: [],
   // Step 5 supersedes Step 5 Preview and Step 3.7 Flash replaces retired step-3.
@@ -104,11 +104,12 @@ test('provider identity set is intact after the additions', () => {
   }
 });
 
-test('native Argon leads the Gemini recommendation in the client baseline order', () => {
-  assert.deepEqual(catalog.defaults.gemini, ['gemini-4-argon', 'gemini-3.8-flash']);
+test('Carbon and Neon replace deprecated Argon in Gemini defaults while Argon entries remain', () => {
+  assert.deepEqual(catalog.defaults.gemini, ['gemini-4-carbon', 'gemini-4-neon', 'gemini-3.8-flash']);
   assert.ok(catalog.providers.gemini['gemini-4-argon']);
-  assert.equal(catalog.defaults.openrouter.includes('google/gemini-4-argon'), true,
-    'the separately verified gateway uses its existing protocol');
+  assert.ok(catalog.providers.openrouter['google/gemini-4-argon']);
+  assert.equal(catalog.defaults.openrouter.includes('google/gemini-4-carbon'), true,
+    'OpenRouter switches its Gemini default to Carbon ahead of the December 15 Argon deprecation');
 });
 
 test('the generic Argon fallback mirrors the native description without provider protocol', () => {
@@ -160,8 +161,8 @@ test('OpenRouter Gemini 4 Argon mirrors descriptive metadata but keeps the gatew
 });
 
 test('OpenAI API and Codex OAuth partitions keep their own curated lists', () => {
-  assert.deepEqual(catalog.defaults.openai, ['gpt-6.2-sol', 'gpt-6-sol', 'gpt-6-luna']);
-  assert.deepEqual(catalog.defaults['openai-codex-oauth'], ['gpt-6.2-astra', 'gpt-6.2-sol', 'gpt-6.1-terra']);
+  assert.deepEqual(catalog.defaults.openai, ['gpt-6.2-sol', 'gpt-6.3-astra', 'gpt-6-luna']);
+  assert.deepEqual(catalog.defaults['openai-codex-oauth'], ['gpt-6.3-astra', 'gpt-6.2-sol', 'gpt-6.1-terra']);
   for (const id of catalog.defaults.openai) {
     assert.ok(catalog.providers.openai[id], `openai/${id} exists`);
   }

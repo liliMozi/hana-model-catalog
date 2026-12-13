@@ -11,11 +11,13 @@ const { catalog: v2Catalog, v1Catalog } = buildCatalog(root, {
 
 const EXPECTED_OPENKODO_DEFAULTS = [
   'claude-sonnet-5-5',
-  'gpt-6.1-sol',
+  'gpt-6.2-sol',
   'deepseek-v4.1-flash-1017',
 ];
 
 const GPT_IDS = [
+  'gpt-6.3-astra',
+  'gpt-6-luna',
   'gpt-6.1-sol',
   'gpt-6-sol',
   'gpt-6-astra',
@@ -33,13 +35,13 @@ const IMAGE_IDS = [
   'wan2.7-image-pro',
 ];
 
-test('openkodo partition contains all 36 verified entries (32 chat + 4 image)', () => {
+test('openkodo partition contains all 41 verified entries (37 chat + 4 image)', () => {
   const entries = v2Catalog.providers.openkodo;
   assert.ok(entries, 'providers.openkodo exists');
-  assert.equal(Object.keys(entries).length, 36);
+  assert.equal(Object.keys(entries).length, 41);
   const imageCount = Object.values(entries).filter((entry) => entry.type === 'image').length;
   assert.equal(imageCount, 4);
-  assert.equal(Object.keys(entries).length - imageCount, 32);
+  assert.equal(Object.keys(entries).length - imageCount, 37);
 });
 
 test('openkodo curated defaults stay within 3 ungated chat models and match in v1 and v2', () => {

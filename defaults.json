@@ -34,7 +34,8 @@
   ],
   "fireworks": [],
   "gemini": [
-    "gemini-4-argon",
+    "gemini-4-carbon",
+    "gemini-4-neon",
     "gemini-3.8-flash"
   ],
   "groq": [
@@ -85,21 +86,21 @@
   ],
   "openai": [
     "gpt-6.2-sol",
-    "gpt-6-sol",
+    "gpt-6.3-astra",
     "gpt-6-luna"
   ],
   "openai-codex-oauth": [
-    "gpt-6.2-astra",
+    "gpt-6.3-astra",
     "gpt-6.2-sol",
     "gpt-6.1-terra"
   ],
   "openkodo": [
     "claude-sonnet-5-5",
-    "gpt-6.1-sol",
+    "gpt-6.2-sol",
     "deepseek-v4.1-flash-1017"
   ],
   "openrouter": [
-    "google/gemini-4-argon",
+    "google/gemini-4-carbon",
     "openai/gpt-6.2-sol",
     "anthropic/claude-opus-5.5"
   ],

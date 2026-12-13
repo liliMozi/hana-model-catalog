@@ -1,4 +1,43 @@
 {
+  "openai/gpt-6.3-astra": {
+    "name": "OpenAI GPT-6.3 Astra",
+    "context": 1050000,
+    "maxOutput": 128000,
+    "image": true,
+    "audio": true,
+    "reasoning": true,
+    "api": "openai-completions",
+    "thinkingLevels": [
+      "low",
+      "medium",
+      "high",
+      "max"
+    ],
+    "thinkingLevelMap": {
+      "xhigh": "max"
+    },
+    "defaultThinkingLevel": "medium"
+  },
+  "qwen/qwen4-35b-a3b": {
+    "name": "Qwen/Qwen4 35B A3B",
+    "context": 1048576,
+    "image": true,
+    "video": true,
+    "reasoning": true
+  },
+  "minimax/minimax-m4": {
+    "name": "Minimax/Minimax M4",
+    "context": 1000000,
+    "maxOutput": 524288,
+    "image": true,
+    "video": true,
+    "reasoning": true
+  },
+  "google/gemini-nano-banana-3": {
+    "name": "Google/Gemini Nano Banana 3",
+    "type": "image",
+    "image": true
+  },
   "openai/gpt-6.1-terra": {
     "name": "OpenAI GPT-6.1 Terra",
     "context": 1050000,

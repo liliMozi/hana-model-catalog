@@ -1,4 +1,28 @@
 {
+  "gpt-6.3-astra": {
+    "name": "GPT-6.3 Astra",
+    "context": 1050000,
+    "maxOutput": 128000,
+    "image": true,
+    "audio": true,
+    "reasoning": true,
+    "api": "openai-responses",
+    "thinkingLevels": [
+      "low",
+      "medium",
+      "high",
+      "xhigh",
+      "max"
+    ],
+    "thinkingLevelMap": {
+      "xhigh": "max"
+    },
+    "defaultThinkingLevel": "medium",
+    "serviceTiers": [
+      "standard",
+      "fast"
+    ]
+  },
   "gpt-6.2-astra": {
     "name": "GPT-6.2 Astra",
     "context": 1050000,
