@@ -197,34 +197,36 @@ test('Volcengine Seed 2.2 Turbo, Coze 2.2 Turbo, GLM-5.4, and OpenRouter Muse Em
   }
 });
 
-test('Google Gemini Helium lands on gemini and fallbacks with shared google-thinking-level wiring', () => {
-  const native = catalog.providers.gemini['gemini-helium'];
-  assert.deepEqual(native, {
-    name: 'Gemini Helium',
-    context: 1048576,
-    maxOutput: 65536,
-    image: true,
-    video: true,
-    audio: true,
-    reasoning: true,
-    thinkingLevels: ['low', 'medium', 'high'],
-    defaultThinkingLevel: 'high',
-    compat: { thinkingFormat: 'google-thinking-level' },
-  });
-  assert.equal('requiresCapabilities' in native, false);
+test('Google Gemini Helium and gemini-4-helium alias land on gemini and fallbacks with shared google-thinking-level wiring', () => {
+  for (const id of ['gemini-helium', 'gemini-4-helium']) {
+    const native = catalog.providers.gemini[id];
+    assert.deepEqual(native, {
+      name: 'Gemini Helium',
+      context: 1048576,
+      maxOutput: 65536,
+      image: true,
+      video: true,
+      audio: true,
+      reasoning: true,
+      thinkingLevels: ['low', 'medium', 'high'],
+      defaultThinkingLevel: 'high',
+      compat: { thinkingFormat: 'google-thinking-level' },
+    });
+    assert.equal('requiresCapabilities' in native, false);
 
-  const fb = catalog.fallbacks['gemini-helium'];
-  assert.deepEqual(fb, {
-    name: 'Gemini Helium',
-    context: 1048576,
-    maxOutput: 65536,
-    image: true,
-    video: true,
-    audio: true,
-    reasoning: true,
-  });
-  for (const field of WIRE_FIELDS) {
-    assert.equal(field in fb, false, `fallbacks.gemini-helium must not carry ${field}`);
+    const fb = catalog.fallbacks[id];
+    assert.deepEqual(fb, {
+      name: 'Gemini Helium',
+      context: 1048576,
+      maxOutput: 65536,
+      image: true,
+      video: true,
+      audio: true,
+      reasoning: true,
+    });
+    for (const field of WIRE_FIELDS) {
+      assert.equal(field in fb, false, `fallbacks.${id} must not carry ${field}`);
+    }
   }
 
   assert.deepEqual(catalog.defaults.gemini, [
@@ -240,6 +242,7 @@ test('Google Gemini Helium lands on gemini and fallbacks with shared google-thin
 test('every December 19 addition and updated default list survives v1 projection ungated', () => {
   const pairs = [
     ['gemini', 'gemini-helium'],
+    ['gemini', 'gemini-4-helium'],
     ['mistral', 'mistral-5-flash'],
     ['mistral', 'mistral-5-nano'],
     ['openkodo', 'deepseek-v4.1-flash-1214'],
@@ -258,6 +261,7 @@ test('every December 19 addition and updated default list survives v1 projection
   ];
   const fallbackIds = [
     'gemini-helium',
+    'gemini-4-helium',
     'mistral-5-flash',
     'mistral-5-nano',
     'deepseek-v4.1-flash-1214',
