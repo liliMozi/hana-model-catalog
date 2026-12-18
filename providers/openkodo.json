@@ -286,6 +286,17 @@
     },
     "defaultThinkingLevel": "medium"
   },
+  "deepseek-v4.1-flash-1214": {
+    "inherits": "deepseek-v4.1-flash",
+    "name": "DeepSeek V4.1 Flash 1214",
+    "maxOutput": 65536,
+    "thinkingLevelMap": {
+      "xhigh": "max"
+    },
+    "compat": {
+      "thinkingFormat": "deepseek"
+    }
+  },
   "deepseek-v4.1-flash-1017": {
     "inherits": "deepseek-v4.1-flash",
     "name": "DeepSeek V4.1 Flash 1017",

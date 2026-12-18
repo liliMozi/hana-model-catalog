@@ -1,4 +1,46 @@
 {
+  "doubao-seed-2-2-turbo-261215": {
+    "name": "Doubao Seed 2.2 Turbo (261215)",
+    "context": 1048576,
+    "maxOutput": 262144,
+    "image": true,
+    "video": true,
+    "audio": true,
+    "reasoning": true
+  },
+  "coze-2-2-turbo-261215": {
+    "name": "Coze 2.2 Turbo (261215)",
+    "context": 1048576,
+    "maxOutput": 262144,
+    "image": true,
+    "video": true,
+    "audio": true,
+    "reasoning": true
+  },
+  "deepseek-v4-1-flash-261214": {
+    "name": "Deepseek V4.1 Flash (261214)",
+    "context": 1048576,
+    "maxOutput": 393216,
+    "image": true,
+    "video": true,
+    "reasoning": true
+  },
+  "deepseek-v4-1-flash-economy-261214": {
+    "name": "Deepseek V4.1 Flash Economy (261214)",
+    "context": 1048576,
+    "maxOutput": 393216,
+    "image": true,
+    "video": true,
+    "reasoning": true
+  },
+  "glm-5-4-261123": {
+    "name": "Glm 5.4 (261123)",
+    "context": 1048576,
+    "maxOutput": 131072,
+    "image": true,
+    "video": true,
+    "reasoning": true
+  },
   "doubao-seed-2-1-lite-260915": {
     "name": "Doubao Seed 2.1 Lite (260915)",
     "context": 1048576,

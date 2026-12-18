@@ -30,6 +30,13 @@
       "enable_thinking"
     ]
   },
+  "deepseek-v4.1-flash-1214": {
+    "name": "DeepSeek V4.1 Flash 1214",
+    "context": 1048576,
+    "maxOutput": 393216,
+    "image": true,
+    "reasoning": true
+  },
   "qwen3.8-omni-flash": {
     "name": "Qwen 3.8 Omni Flash",
     "context": 1000000,

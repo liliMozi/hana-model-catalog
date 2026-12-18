@@ -184,8 +184,9 @@ test('OpenKodo live additions and Muse Ember 1.1 fallback match verified contrac
     audio: true,
     reasoning: true,
   });
-  assert.equal(catalog.providers.openrouter['meta/muse-ember-1.1'], undefined,
-    'only the promotional :free route has active endpoints on OpenRouter');
+  // meta/muse-ember-1.1 opened paid endpoints on OpenRouter after December 14 and is covered in december-late-additions.test.mjs.
+  assert.ok(catalog.providers.openrouter['meta/muse-ember-1.1'],
+    'meta/muse-ember-1.1 went live on OpenRouter paid endpoints in the December 19 batch');
 });
 
 test('every December 14 addition is ungated and survives the v1 projection', () => {

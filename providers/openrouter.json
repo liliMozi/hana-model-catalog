@@ -470,6 +470,16 @@
     "maxOutput": 65536,
     "reasoning": true
   },
+  "deepseek/deepseek-v4.1-flash-1214": {
+    "inherits": "deepseek-v4.1-flash",
+    "name": "Deepseek/Deepseek V4.1 Flash 1214",
+    "context": 1048576,
+    "maxOutput": null,
+    "thinkingLevelMap": {
+      "off": "none",
+      "xhigh": "max"
+    }
+  },
   "deepseek/deepseek-v4.1-flash-1017": {
     "inherits": "deepseek-v4.1-flash",
     "name": "Deepseek/Deepseek V4.1 Flash 1017",
@@ -752,6 +762,14 @@
     "name": "Meta Llama/Llama 3.70b Instruct",
     "context": 8192
   },
+  "meta/muse-ember-1.1": {
+    "name": "Meta/Muse Ember 1.1",
+    "context": 1048576,
+    "image": true,
+    "video": true,
+    "audio": true,
+    "reasoning": true
+  },
   "minimax/minimax-m2": {
     "name": "Minimax/Minimax M2",
     "context": 204800,
@@ -796,6 +814,20 @@
   },
   "mistralai/mistral-large-4-0": {
     "name": "Mistralai/Mistral Large 4.0",
+    "context": 1048576,
+    "maxOutput": 262144,
+    "image": true,
+    "reasoning": true
+  },
+  "mistralai/mistral-5-flash": {
+    "name": "Mistralai/Mistral 5 Flash",
+    "context": 1048576,
+    "maxOutput": 262144,
+    "image": true,
+    "reasoning": true
+  },
+  "mistralai/mistral-5-nano": {
+    "name": "Mistralai/Mistral 5 Nano",
     "context": 1048576,
     "maxOutput": 262144,
     "image": true,

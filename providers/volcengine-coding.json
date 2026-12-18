@@ -1,4 +1,12 @@
 {
+  "deepseek-v4.1-flash-1214": {
+    "name": "DeepSeek V4.1 Flash 1214",
+    "context": 1048576,
+    "maxOutput": 393216,
+    "image": true,
+    "video": true,
+    "reasoning": true
+  },
   "doubao-seed-2-1-pro": {
     "name": "Doubao Seed 2.1 Pro",
     "image": true,

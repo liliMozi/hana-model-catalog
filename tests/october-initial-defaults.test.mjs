@@ -42,15 +42,15 @@ const EXPECTED_DEFAULTS = {
   openai: ['gpt-6.2-sol', 'gpt-6.3-astra', 'gpt-6-luna'],
   // GPT-6.3 Astra leads Codex OAuth since the December 14 batch; GPT-6.1 Terra remains third.
   'openai-codex-oauth': ['gpt-6.3-astra', 'gpt-6.2-sol', 'gpt-6.1-terra'],
-  // OpenKodo updated in the December 14 batch after gpt-6.1-sol left the live catalog.
-  openkodo: ['claude-sonnet-5-5', 'gpt-6.2-sol', 'deepseek-v4.1-flash-1017'],
+  // OpenKodo updated in the December 19 batch to deepseek-v4.1-flash-1214.
+  openkodo: ['claude-sonnet-5-5', 'gpt-6.2-sol', 'deepseek-v4.1-flash-1214'],
   openrouter: ['google/gemini-4-carbon', 'openai/gpt-6.2-sol', 'anthropic/claude-opus-5.5'],
   perplexity: ['sonar-pro', 'sonar'],
   siliconflow: [],
   // Step 5 supersedes Step 5 Preview and Step 3.7 Flash replaces retired step-3.
   stepfun: ['step-5', 'step-3.7-flash', 'step-3.5-flash'],
   together: [],
-  volcengine: ['doubao-seed-evolving', 'doubao-seed-2-1-pro-260915'],
+  volcengine: ['doubao-seed-evolving', 'doubao-seed-2-2-turbo-261215', 'doubao-seed-2-1-pro-260915'],
   'volcengine-coding': ['doubao-seed-code'],
   xai: ['grok-4.7', 'grok-4.6', 'grok-4.5'],
   // GLM-5.4 leads since the public zhipu API opened Dec 2, 2026.

@@ -99,6 +99,24 @@
     "image": true,
     "reasoning": true
   },
+  "mistral-5-flash": {
+    "name": "Mistral 5 Flash",
+    "context": 1048576,
+    "maxOutput": 262144,
+    "image": true,
+    "reasoning": true
+  },
+  "mistral-5-nano": {
+    "name": "Mistral 5 Nano",
+    "context": 1048576,
+    "maxOutput": 262144,
+    "image": true,
+    "reasoning": true
+  },
+  "deepseek-v4.1-flash-1214": {
+    "inherits": "deepseek-v4.1-flash",
+    "name": "DeepSeek V4.1 Flash 1214"
+  },
   "claude-opus-5-5": {
     "name": "Claude Opus 5.5",
     "context": 1000000,
@@ -215,6 +233,24 @@
     "maxOutput": 262144,
     "image": true,
     "video": true,
+    "reasoning": true
+  },
+  "doubao-seed-2-2-turbo-261215": {
+    "name": "Doubao Seed 2.2 Turbo (261215)",
+    "context": 1048576,
+    "maxOutput": 262144,
+    "image": true,
+    "video": true,
+    "audio": true,
+    "reasoning": true
+  },
+  "coze-2-2-turbo-261215": {
+    "name": "Coze 2.2 Turbo (261215)",
+    "context": 1048576,
+    "maxOutput": 262144,
+    "image": true,
+    "video": true,
+    "audio": true,
     "reasoning": true
   },
   "gpt-image-2.5-sunburst": {

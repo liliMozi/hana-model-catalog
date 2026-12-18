@@ -11,6 +11,20 @@
     "image": true,
     "reasoning": true
   },
+  "mistral-5-flash": {
+    "name": "Mistral 5 Flash",
+    "context": 1048576,
+    "maxOutput": 262144,
+    "image": true,
+    "reasoning": true
+  },
+  "mistral-5-nano": {
+    "name": "Mistral 5 Nano",
+    "context": 1048576,
+    "maxOutput": 262144,
+    "image": true,
+    "reasoning": true
+  },
   "codestral-2405": {
     "name": "Codestral 2405",
     "context": 32000,
