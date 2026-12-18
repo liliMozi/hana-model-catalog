@@ -22,8 +22,8 @@ const EXPECTED_DEFAULTS = {
   'dashscope-token-plan': ['qwen4-max'],
   deepseek: ['deepseek-flash', 'deepseek-v4-pro'],
   fireworks: [],
-  // Carbon and Neon replace deprecated Argon ahead of December 15 auto-routing.
-  gemini: ['gemini-4-carbon', 'gemini-4-neon', 'gemini-3.8-flash'],
+  // Carbon, Neon, and Helium replace deprecated Argon and older 3.8 Flash in Gemini defaults.
+  gemini: ['gemini-4-carbon', 'gemini-4-neon', 'gemini-helium'],
   groq: ['openai/gpt-oss-120b', 'llama-3.3-70b-versatile', 'llama-3.1-8b-instant'],
   hunyuan: ['hunyuan-t1-latest', 'hunyuan-turbos-latest'],
   infini: [],
@@ -104,8 +104,8 @@ test('provider identity set is intact after the additions', () => {
   }
 });
 
-test('Carbon and Neon replace deprecated Argon in Gemini defaults while Argon entries remain', () => {
-  assert.deepEqual(catalog.defaults.gemini, ['gemini-4-carbon', 'gemini-4-neon', 'gemini-3.8-flash']);
+test('Carbon, Neon, and Helium replace deprecated Argon in Gemini defaults while Argon entries remain', () => {
+  assert.deepEqual(catalog.defaults.gemini, ['gemini-4-carbon', 'gemini-4-neon', 'gemini-helium']);
   assert.ok(catalog.providers.gemini['gemini-4-argon']);
   assert.ok(catalog.providers.openrouter['google/gemini-4-argon']);
   assert.equal(catalog.defaults.openrouter.includes('google/gemini-4-carbon'), true,

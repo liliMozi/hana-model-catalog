@@ -197,8 +197,49 @@ test('Volcengine Seed 2.2 Turbo, Coze 2.2 Turbo, GLM-5.4, and OpenRouter Muse Em
   }
 });
 
+test('Google Gemini Helium lands on gemini and fallbacks with shared google-thinking-level wiring', () => {
+  const native = catalog.providers.gemini['gemini-helium'];
+  assert.deepEqual(native, {
+    name: 'Gemini Helium',
+    context: 1048576,
+    maxOutput: 65536,
+    image: true,
+    video: true,
+    audio: true,
+    reasoning: true,
+    thinkingLevels: ['low', 'medium', 'high'],
+    defaultThinkingLevel: 'high',
+    compat: { thinkingFormat: 'google-thinking-level' },
+  });
+  assert.equal('requiresCapabilities' in native, false);
+
+  const fb = catalog.fallbacks['gemini-helium'];
+  assert.deepEqual(fb, {
+    name: 'Gemini Helium',
+    context: 1048576,
+    maxOutput: 65536,
+    image: true,
+    video: true,
+    audio: true,
+    reasoning: true,
+  });
+  for (const field of WIRE_FIELDS) {
+    assert.equal(field in fb, false, `fallbacks.gemini-helium must not carry ${field}`);
+  }
+
+  assert.deepEqual(catalog.defaults.gemini, [
+    'gemini-4-carbon',
+    'gemini-4-neon',
+    'gemini-helium',
+  ]);
+  assert.ok(catalog.providers.gemini['gemini-3.8-flash'], 'gemini-3.8-flash remains preserved');
+  assert.equal(catalog.providers.openrouter['google/gemini-helium'], undefined,
+    'OpenRouter google/gemini-helium currently returns 0 active endpoints');
+});
+
 test('every December 19 addition and updated default list survives v1 projection ungated', () => {
   const pairs = [
+    ['gemini', 'gemini-helium'],
     ['mistral', 'mistral-5-flash'],
     ['mistral', 'mistral-5-nano'],
     ['openkodo', 'deepseek-v4.1-flash-1214'],
@@ -216,6 +257,7 @@ test('every December 19 addition and updated default list survives v1 projection
     ['volcengine-coding', 'deepseek-v4.1-flash-1214'],
   ];
   const fallbackIds = [
+    'gemini-helium',
     'mistral-5-flash',
     'mistral-5-nano',
     'deepseek-v4.1-flash-1214',
@@ -224,6 +266,11 @@ test('every December 19 addition and updated default list survives v1 projection
   ];
 
   for (const doc of [catalog, v1Catalog]) {
+    assert.deepEqual(doc.defaults.gemini, [
+      'gemini-4-carbon',
+      'gemini-4-neon',
+      'gemini-helium',
+    ]);
     assert.deepEqual(doc.defaults.openkodo, [
       'claude-sonnet-5-5',
       'gpt-6.2-sol',

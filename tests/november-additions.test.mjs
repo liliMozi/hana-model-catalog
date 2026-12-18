@@ -211,8 +211,8 @@ test('the November curated defaults replace only the direct successors', () => {
   assert.deepEqual(catalog.defaults.anthropic, ['claude-opus-5-5', 'claude-fable-5-2', 'claude-sonnet-5-5']);
   assert.deepEqual(catalog.defaults.openrouter,
     ['google/gemini-4-carbon', 'openai/gpt-6.2-sol', 'anthropic/claude-opus-5.5']);
-  assert.deepEqual(catalog.defaults.gemini, ['gemini-4-carbon', 'gemini-4-neon', 'gemini-3.8-flash'],
-    'gemini shifted from deprecated Argon to Carbon/Neon in the December 14 batch');
+  assert.deepEqual(catalog.defaults.gemini, ['gemini-4-carbon', 'gemini-4-neon', 'gemini-helium'],
+    'gemini shifted from deprecated Argon and 3.8 Flash to Carbon/Neon/Helium in the December 19 batch');
   assert.deepEqual(catalog.defaults.mistral, ['mistral-large-latest', 'mistral-small-latest', 'codestral-latest'],
     'the mistral list is unchanged by this batch');
   // The superseded entries stay reachable through their provider entries.
