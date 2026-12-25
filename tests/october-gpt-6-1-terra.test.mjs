@@ -65,8 +65,9 @@ test('the Codex OAuth GPT-6.1 Terra entry records the curated context and no inf
   assert.equal(oauth.image, true);
   assert.equal(oauth.reasoning, true);
   assert.equal(oauth.api, 'openai-codex-responses');
+  assert.deepEqual(oauth.serviceTiers, ['standard', 'fast']);
   for (const field of ['maxOutput', 'maxContext', 'thinkingLevels', 'thinkingLevelMap',
-    'defaultThinkingLevel', 'serviceTiers', 'visionCapabilities']) {
+    'defaultThinkingLevel', 'visionCapabilities']) {
     assert.equal(field in oauth, false,
       `${field} has no independent source for the OAuth surface and must stay unset`);
   }

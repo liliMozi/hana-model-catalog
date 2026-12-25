@@ -37,8 +37,9 @@ test('OpenAI GPT-6.3 Astra records audio input, Fast tier, and off-less 5-level 
     image: true,
     reasoning: true,
     api: 'openai-codex-responses',
+    serviceTiers: ['standard', 'fast'],
   });
-  for (const field of ['maxOutput', 'maxContext', 'thinkingLevels', 'serviceTiers', 'audio']) {
+  for (const field of ['maxOutput', 'maxContext', 'thinkingLevels', 'audio']) {
     assert.equal(field in oauth, false, `Codex OAuth entry must not infer ${field}`);
   }
 
