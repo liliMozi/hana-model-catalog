@@ -49,6 +49,15 @@ the other current entries keep their existing adapters and stay ungated in both
 artifacts. The `kimi-coding` `k3` / `k3-256k` field corrections (default `high`,
 `medium` mapping to `high`) stay expressed in v1, so those models are not gated.
 
+## Codex OAuth speed tiers, December 25, 2026
+
+The authenticated Codex model list reported `fast` in `additional_speed_tiers`
+and `priority` (Fast) in `service_tiers` for GPT-6.3 Astra, GPT-6.2 Astra and
+Sol, and GPT-6.1 Sol and Terra. This confirms the [Fast option](https://learn.chatgpt.com/docs/agent-configuration/speed)
+for those five subscription entries, superseding the earlier reviews that left
+speed unspecified. Availability depends on the account. Gateway entries and
+generic fallbacks remain unchanged.
+
 ## Current reference entries
 
 Reviewed September 5, 2026. Links are authoring documentation and are excluded
